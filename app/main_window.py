@@ -1,8 +1,16 @@
 """Main application window."""
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QLabel, QMainWindow, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (
+    QLabel,
+    QMainWindow,
+    QVBoxLayout,
+    QHBoxLayout,
+    QWidget,
+    QSplitter,
+)
 
+from app.components import ActivityBar, ActivityBarItem, Sidebar, BottomPanel
 from app.config import WindowState
 from app.core.container import Container
 from app.core.events import EventBus
@@ -42,21 +50,81 @@ class MainWindow(QMainWindow):
         """Setup the main UI layout."""
         self.setWindowTitle("Qt LLM Template")
 
-        # Create central widget with a simple layout
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
 
-        layout = QVBoxLayout(central_widget)
-        layout.setContentsMargins(20, 20, 20, 20)
+        main_layout = QVBoxLayout(central_widget)
+        main_layout.setContentsMargins(0, 0, 0, 0)
+        main_layout.setSpacing(0)
 
-        # Add a welcome label
-        welcome_label = QLabel(
-            "<h1>Qt LLM Template</h1>"
-            "<p>PySide6 template optimized for LLM coding agents</p>"
-            "<p>Theme system, event bus, and state management are ready!</p>"
+        content_layout = QHBoxLayout()
+        content_layout.setContentsMargins(0, 0, 0, 0)
+        content_layout.setSpacing(0)
+
+        self.activity_bar = ActivityBar(self.event_bus, self.theme_manager)
+        content_layout.addWidget(self.activity_bar)
+
+        self.sidebar = Sidebar(
+            self.event_bus, self.state_manager, self.theme_manager
         )
-        welcome_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(welcome_label)
+        content_layout.addWidget(self.sidebar)
+
+        content_splitter = QSplitter(Qt.Orientation.Vertical)
+        # Minimal visual separator (VSCode aesthetic)
+        content_splitter.setHandleWidth(1)
+
+        editor_area = self._create_placeholder("Editor Area")
+        content_splitter.addWidget(editor_area)
+
+        self.bottom_panel = BottomPanel(self.state_manager, self.theme_manager)
+        content_splitter.addWidget(self.bottom_panel)
+
+        content_layout.addWidget(content_splitter, 1)
+
+        main_layout.addLayout(content_layout)
+
+        self._register_panels()
+
+    def _create_placeholder(self, text: str) -> QLabel:
+        """Create a themed placeholder label.
+
+        Args:
+            text: Text to display
+
+        Returns:
+            QLabel with themed styling
+        """
+        label = QLabel(text)
+        label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        if self.theme_manager.current:
+            c = self.theme_manager.current.colors
+            label.setStyleSheet(
+                f"background-color: {c.background}; color: {c.foreground_secondary};"
+            )
+        return label
+
+    def _register_panels(self) -> None:
+        """Register placeholder panels and tabs."""
+        explorer_panel = self._create_placeholder("Explorer Panel")
+        self.sidebar.register_panel("files", explorer_panel, "Explorer")
+
+        search_panel = self._create_placeholder("Search Panel")
+        self.sidebar.register_panel("search", search_panel, "Search")
+
+        terminal_tab = self._create_placeholder("Terminal")
+        self.bottom_panel.add_tab("terminal", "Terminal", terminal_tab, icon="terminal")
+
+        output_tab = self._create_placeholder("Output")
+        self.bottom_panel.add_tab("output", "Output", output_tab, icon="output")
+
+        problems_tab = self._create_placeholder("Problems")
+        self.bottom_panel.add_tab("problems", "Problems", problems_tab, icon="problems")
+
+        self.activity_bar.add_item(ActivityBarItem("files", "folder", "Explorer"))
+        self.activity_bar.add_item(ActivityBarItem("search", "search", "Search"))
+
+        self.activity_bar.set_selected("files")
+        self.sidebar.show_panel("files")
 
     def _apply_theme(self) -> None:
         """Apply the current theme."""

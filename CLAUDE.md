@@ -20,18 +20,24 @@ All core infrastructure is implemented and tested:
 - State Manager (reactive Pydantic-backed state)
 - Theme System (dark/light themes with QSS generation)
 
-The foundation is ready for building UI components and features.
+**Phase 2 Foundation Containers: COMPLETE**
+
+Foundation UI components are implemented and integrated:
+- Icon system (Font Awesome via QFont)
+- ActivityBar (48px fixed, event-driven navigation)
+- Sidebar (resizable panels with state persistence)
+- BottomPanel (tabbed interface with badges)
+- MainWindow integration (VSCode-inspired layout)
+
+See `app/components/README.md` for component architecture details.
 
 ## What's Next
 
-**Phase 2 Priorities** (Core UI Components):
-1. MainWindow layout integration
-2. ActivityBar component
-3. Sidebar component with panel registration
-4. BottomPanel with tabs
-5. StatusBar with items
-6. Command Palette with fuzzy search
-7. Icon system (Font Awesome integration)
+**Phase 2 Next Steps** (Additional UI Components):
+1. StatusBar with items
+2. Command Palette with fuzzy search
+3. Core input components (Button, Input, TextArea, etc.)
+4. Data display components (Tree, List, Table)
 
 See TODO.md for the complete 16-phase roadmap with ~400 tasks.
 
@@ -187,7 +193,7 @@ The template follows clear separation of concerns:
 
 1. **Core Infrastructure** (`app/core/`) - Cross-cutting concerns that all features use
 2. **Application Layer** (`app/`) - Main window, configuration, and application setup
-3. **Components/Panels** (future: `app/components/`, `app/panels/`) - Reusable UI elements
+3. **Components/Panels** (`app/components/`, future: `app/panels/`) - Reusable UI elements
 
 **Dependency flow**: UI → ViewModels → Services → Core (downward only)
 
@@ -197,7 +203,7 @@ The template follows clear separation of concerns:
 - **Core infrastructure** → `app/core/` (event bus, DI, state management, etc.)
 - **Services** (future) → `app/services/` (file I/O, storage, notifications, etc.)
 - **ViewModels** (future) → `app/viewmodels/` (MVVM pattern, business logic separated from UI)
-- **Reusable components** (future) → `app/components/` (buttons, inputs, dialogs, etc.)
+- **Reusable components** → `app/components/` (Icon, ActivityBar, Sidebar, BottomPanel, buttons, inputs, dialogs, etc.)
 - **Panels** (future) → `app/panels/` (sidebar panels, major UI sections)
 - **Configuration** → `app/config.py` (Pydantic models for app config and state)
 - **Theme definitions** → `app/theme/` (theme models and QSS generation)
@@ -273,9 +279,10 @@ When working on this codebase, read these files to understand the architecture:
 3. **`app/core/events.py`** - Event bus, pub/sub pattern
 4. **`app/core/state.py`** - State management, reactive slices
 5. **`app/theme/manager.py`** - Theme system, QSS generation
-6. **`app/main.py`** - Application entry point, service setup
-7. **`app/main_window.py`** - Main window, shows integration of all systems
-8. **`TODO.md`** - Complete roadmap with ~400 tasks in 16 phases
+6. **`app/components/README.md`** - Component architecture, data flow, design decisions
+7. **`app/main.py`** - Application entry point, service setup
+8. **`app/main_window.py`** - Main window, shows integration of all systems
+9. **`TODO.md`** - Complete roadmap with ~400 tasks in 16 phases
 
 ## Type Hints and Documentation
 
@@ -322,11 +329,12 @@ def subscribe(
 
 ### Adding UI Components
 
-1. Read `docs/design-system.md` for component specifications
-2. Create in `app/components/your_component.py`
-3. Use theme tokens via `theme_manager.current.colors`, `.fonts`, etc.
-4. Follow the component patterns (props via `__init__`, signals for events)
-5. Write integration tests in `tests/integration/test_your_component.py`
+1. Read `app/components/README.md` for component patterns
+2. Read `docs/design-system.md` for component specifications (if applicable)
+3. Create in `app/components/your_component.py`
+4. Use theme tokens via `theme_manager.current.colors`, `.fonts`, etc.
+5. Follow the component patterns (constructor receives services, use ScopedEventBus, emit events)
+6. Write integration tests in `tests/integration/test_your_component.py`
 
 ### Adding a Panel
 

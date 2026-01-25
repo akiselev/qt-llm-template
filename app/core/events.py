@@ -26,6 +26,17 @@ class Event:
     pass
 
 
+@dataclass(frozen=True)
+class ActivityBarItemClicked(Event):
+    """Event emitted when an ActivityBar item is clicked.
+
+    Attributes:
+        item_id: The ID of the clicked item
+    """
+
+    item_id: str
+
+
 class EventBus:
     """Type-safe publish/subscribe event bus.
 

@@ -1,11 +1,37 @@
 """State management with observable state slices."""
 
+import logging
 from typing import Any, Dict, Generic, Optional, Type, TypeVar
 
 from pydantic import BaseModel
 from PySide6.QtCore import QObject, Signal
 
+logger = logging.getLogger(__name__)
+
 T = TypeVar("T", bound=BaseModel)
+
+
+def clamp_state_value(
+    value: int, min_val: int, max_val: int, component: str, field: str
+) -> int:
+    """Clamp a state value to a valid range with logging.
+
+    Args:
+        value: Value to clamp
+        min_val: Minimum allowed value
+        max_val: Maximum allowed value
+        component: Component name for logging
+        field: Field name for logging
+
+    Returns:
+        Clamped value within [min_val, max_val]
+    """
+    clamped = max(min_val, min(value, max_val))
+    if clamped != value:
+        logger.warning(
+            f"{component} {field} clamped from {value} to {clamped}"
+        )
+    return clamped
 
 
 class StateSlice(QObject, Generic[T]):

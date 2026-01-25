@@ -19,3 +19,23 @@ class AppConfig(BaseModel):
     app_name: str = "Qt LLM Template"
     version: str = "0.1.0"
     theme: str = "dark"
+
+
+class SidebarState(BaseModel):
+    """Sidebar state configuration."""
+
+    active_panel: str = "files"
+    width: int = 300
+    collapsed: bool = False
+    min_width: int = 170
+    max_width: int = 800
+
+
+class BottomPanelState(BaseModel):
+    """Bottom panel state configuration."""
+
+    active_tab: str = "terminal"
+    height: int = 200
+    visible: bool = True
+    min_height: int = 100
+    max_height: int = 800
