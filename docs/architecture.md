@@ -1,5 +1,10 @@
 # Proposed Template Architecture
 
+**Status Overview**: This document describes both implemented Phase 1 infrastructure and planned future components.
+
+- **[IMPLEMENTED]** Phase 1 core infrastructure: DI Container (`app/core/container.py`), EventBus (`app/core/events.py`), StateManager (`app/core/state.py`), ThemeManager (`app/theme/manager.py`)
+- **[PLANNED]** Phases 2-16: UI components, panels, services, and IDE features
+
 This document describes the target architecture for the PySide6 LLM template repository.
 
 ## Design Goals
@@ -124,7 +129,9 @@ pyside6-llm-template/
 
 ## Core Components
 
-### 1. Dependency Injection Container
+### 1. Dependency Injection Container **[IMPLEMENTED]**
+
+**Implementation**: `app/core/container.py`
 
 ```python
 # app/core/container.py
@@ -230,7 +237,9 @@ def create_container() -> Container:
     return container
 ```
 
-### 2. Event Bus
+### 2. Event Bus **[IMPLEMENTED]**
+
+**Implementation**: `app/core/events.py`
 
 ```python
 # app/core/events.py
@@ -332,7 +341,9 @@ class ScopedEventBus:
         self._unsubscribers.clear()
 ```
 
-### 3. State Management
+### 3. State Management **[IMPLEMENTED]**
+
+**Implementation**: `app/core/state.py`
 
 ```python
 # app/core/state.py
@@ -439,7 +450,9 @@ class StateManager:
                 slice.replace(slice.state.__class__.model_validate(saved))
 ```
 
-### 4. MVVM Base Classes
+### 4. MVVM Base Classes **[PLANNED]**
+
+**Target Phase**: Phase 9 (MVVM Architecture)
 
 ```python
 # app/viewmodels/base.py
@@ -540,7 +553,9 @@ class CollectionViewModel(BaseViewModel, Generic[T]):
         self.items_changed.emit(self.items)
 ```
 
-### 5. Theme System
+### 5. Theme System **[IMPLEMENTED]**
+
+**Implementation**: `app/theme/manager.py`, `app/theme/base.py`, `app/theme/dark.py`, `app/theme/light.py`
 
 ```python
 # app/theme/base.py
@@ -646,7 +661,9 @@ class ThemeManager(QObject):
         return generate_qss(self._current)
 ```
 
-## Main Window Structure
+## Main Window Structure **[IMPLEMENTED]**
+
+**Implementation**: `app/main_window.py`, `app/main.py`
 
 ```python
 # app/main_window.py
@@ -727,7 +744,9 @@ class MainWindow(QMainWindow):
         super().closeEvent(event)
 ```
 
-## Service Layer
+## Service Layer **[PLANNED]**
+
+**Target Phase**: Phase 8 (Service Layer)
 
 ```python
 # app/services/protocols.py
@@ -761,7 +780,9 @@ class NotificationService(Protocol):
     def success(self, title: str, message: str) -> None: ...
 ```
 
-## Application Entry Point
+## Application Entry Point **[IMPLEMENTED]**
+
+**Implementation**: `app/main.py`, `app.py`
 
 ```python
 # app/main.py

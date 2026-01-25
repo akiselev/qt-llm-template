@@ -1,8 +1,23 @@
 # Design System & Component Library
 
+**Status Overview**: All 50+ components described in this document are **[PLANNED]** for future phases.
+
+- **Design Tokens** - Phase 1 (partial implementation in `app/theme/base.py`)
+- **Base Components** - Phase 2 (Core UI Components)
+- **Input Components** - Phase 3 (Input Components)
+- **Layout Components** - Phase 2 (Core UI Components)
+- **Data Display** - Phase 4 (Data Display)
+- **Feedback Components** - Phase 5 (Feedback Components)
+- **Form Components** - Phase 3 (Input Components)
+- **Utility Components** - Phase 2 (Core UI Components)
+- **Composite Components** - Phase 5 (Feedback Components)
+
 This document describes the design system and reusable UI components that should be included in the template.
 
-## Design Tokens
+## Design Tokens **[PARTIALLY IMPLEMENTED]**
+
+**Implementation**: Basic tokens in `app/theme/base.py` (ThemeColors, ThemeFonts, ThemeSpacing)
+**Planned**: Extended tokens system in Phase 1
 
 ### Colors
 
@@ -153,9 +168,9 @@ class ShadowTokens(BaseModel):
 
 ---
 
-## Base Components
+## Base Components **[PLANNED - Phase 2]**
 
-### Button
+### Button **[PLANNED]**
 
 ```python
 # components/button.py
@@ -200,7 +215,7 @@ class Button(QPushButton):
         pass
 ```
 
-### IconButton
+### IconButton **[PLANNED]**
 
 ```python
 # components/icon_button.py
@@ -223,7 +238,7 @@ class IconButton(QToolButton):
         super().__init__(parent)
 ```
 
-### Input
+### Input **[PLANNED]**
 
 ```python
 # components/input.py
@@ -256,7 +271,7 @@ class Input(QLineEdit):
         pass
 ```
 
-### TextArea
+### TextArea **[PLANNED]**
 
 ```python
 # components/textarea.py
@@ -279,7 +294,7 @@ class TextArea(QPlainTextEdit):
         super().__init__(parent)
 ```
 
-### Select / Dropdown
+### Select / Dropdown **[PLANNED]**
 
 ```python
 # components/select.py
@@ -330,7 +345,7 @@ class Select(QWidget):
         pass
 ```
 
-### Checkbox
+### Checkbox **[PLANNED]**
 
 ```python
 # components/checkbox.py
@@ -364,7 +379,7 @@ class Checkbox(QWidget):
         pass
 ```
 
-### Radio Group
+### Radio Group **[PLANNED]**
 
 ```python
 # components/radio.py
@@ -399,7 +414,7 @@ class RadioGroup(QWidget):
         pass
 ```
 
-### Switch / Toggle
+### Switch / Toggle **[PLANNED]**
 
 ```python
 # components/switch.py
@@ -428,7 +443,7 @@ class Switch(QWidget):
         pass
 ```
 
-### Slider
+### Slider **[PLANNED]**
 
 ```python
 # components/slider.py
@@ -461,7 +476,7 @@ class Slider(QWidget):
         pass
 ```
 
-### Number Input / Spinbox
+### Number Input / Spinbox **[PLANNED]**
 
 ```python
 # components/number_input.py
@@ -491,9 +506,9 @@ class NumberInput(QWidget):
 
 ---
 
-## Layout Components
+## Layout Components **[PLANNED - Phase 2]**
 
-### Card
+### Card **[PLANNED]**
 
 ```python
 # components/card.py
@@ -681,9 +696,9 @@ class ScrollArea(QScrollArea):
 
 ---
 
-## Data Display Components
+## Data Display Components **[PLANNED - Phase 4]**
 
-### Tree View
+### Tree View **[PLANNED]**
 
 ```python
 # components/tree.py
@@ -932,9 +947,9 @@ class Avatar(QWidget):
 
 ---
 
-## Feedback Components
+## Feedback Components **[PLANNED - Phase 5]**
 
-### Alert / Banner
+### Alert / Banner **[PLANNED]**
 
 ```python
 # components/alert.py
@@ -1083,9 +1098,9 @@ class EmptyState(QWidget):
 
 ---
 
-## Form Components
+## Form Components **[PLANNED - Phase 3]**
 
-### Form Layout
+### Form Layout **[PLANNED]**
 
 ```python
 # components/form.py
@@ -1170,9 +1185,9 @@ class FieldGroup(QWidget):
 
 ---
 
-## Utility Components
+## Utility Components **[PLANNED - Phase 2]**
 
-### Keyboard Shortcut Display
+### Keyboard Shortcut Display **[PLANNED]**
 
 ```python
 # components/shortcut_label.py
@@ -1262,9 +1277,9 @@ class Icon(QWidget):
 
 ---
 
-## Composite Components
+## Composite Components **[PLANNED - Phase 5]**
 
-### Search Input
+### Search Input **[PLANNED]**
 
 ```python
 # components/search_input.py

@@ -1,5 +1,10 @@
 # API Design for LLM Coding Agents
 
+**Status Overview**: This document describes API patterns for both implemented and planned features.
+
+- **[IMPLEMENTED]** Patterns demonstrated in Phase 1: Container, EventBus, StateManager, ThemeManager
+- **[PLANNED]** Patterns for future phases: ViewModels, Panels, Services, Components
+
 This document describes how to design APIs and interfaces that are easy for LLM coding agents to understand and use correctly.
 
 ## Design Principles
@@ -176,7 +181,9 @@ raise ServiceNotFoundError(
 
 ## API Reference Patterns
 
-### Service Registration
+### Service Registration **[IMPLEMENTED]**
+
+**Implementation**: `app/core/container.py` - See `create_container()` function
 
 ```python
 # app/core/container.py
@@ -200,7 +207,9 @@ container.register(
 container.register(StorageProtocol, JsonStorage, singleton=True)
 ```
 
-### Event Subscription
+### Event Subscription **[IMPLEMENTED]**
+
+**Implementation**: `app/core/events.py` - See `EventBus` and `ScopedEventBus` classes
 
 ```python
 # app/core/events.py
@@ -223,7 +232,9 @@ event_bus.subscribe(
 )
 ```
 
-### State Management
+### State Management **[IMPLEMENTED]**
+
+**Implementation**: `app/core/state.py` - See `StateManager` and `StateSlice` classes
 
 ```python
 # app/core/state.py
@@ -250,7 +261,9 @@ window_state.changed.connect(lambda key, val: print(f"{key} = {val}"))
 window_state.replace(WindowState(width=800, height=600))
 ```
 
-### ViewModel Properties
+### ViewModel Properties **[PLANNED]**
+
+**Target Phase**: Phase 9 (MVVM Architecture)
 
 ```python
 # app/viewmodels/base.py
@@ -288,7 +301,9 @@ vm.bind("items", lambda items: self.list_widget.clear() or [
 ])
 ```
 
-### Panel Registration
+### Panel Registration **[PLANNED]**
+
+**Target Phase**: Phase 6 (Panel System)
 
 ```python
 # app/panels/registry.py
@@ -322,7 +337,9 @@ class HistoryPanel(BasePanel):
     state: HistoryPanelState
 ```
 
-### Shortcut Registration
+### Shortcut Registration **[PLANNED]**
+
+**Target Phase**: Phase 7 (Keyboard & Commands)
 
 ```python
 # app/core/shortcuts.py
@@ -354,7 +371,9 @@ shortcuts.register(
 )
 ```
 
-### Theme Customization
+### Theme Customization **[IMPLEMENTED]**
+
+**Implementation**: `app/theme/manager.py`, `app/theme/base.py`
 
 ```python
 # app/theme/manager.py
@@ -383,7 +402,9 @@ theme_manager.set_theme("my-dark")
 theme_manager.theme_changed.connect(lambda t: self._apply_theme(t))
 ```
 
-### Icon Usage
+### Icon Usage **[PLANNED]**
+
+**Target Phase**: Phase 2 (Core UI Components)
 
 ```python
 # app/components/icons.py
@@ -407,7 +428,9 @@ action.setIcon(Icon.as_qicon("save"))
 # Common icons: folder, file, search, close, save, settings, play, stop
 ```
 
-### Notification/Toast
+### Notification/Toast **[PLANNED]**
+
+**Target Phase**: Phase 5 (Feedback Components)
 
 ```python
 # app/components/toast.py
@@ -427,7 +450,9 @@ notification_service.info("Info", "Auto-saving enabled")
 notification_service.warning("Warning", "Unsaved changes")
 ```
 
-### Async Operations
+### Async Operations **[PLANNED]**
+
+**Target Phase**: Phase 13 (Async Task Queue)
 
 ```python
 # app/core/tasks.py
@@ -455,9 +480,11 @@ except asyncio.TimeoutError:
     notification_service.error("Timeout", "Operation timed out")
 ```
 
-## Common Patterns for LLM Agents
+## Common Patterns for LLM Agents **[PLANNED]**
 
-### Adding a New Panel
+These patterns will be available starting in Phase 6+.
+
+### Adding a New Panel **[PLANNED - Phase 6]**
 
 ```python
 # 1. Create viewmodel (app/viewmodels/my_panel.py)
@@ -512,7 +539,9 @@ container.register(
 )
 ```
 
-### Adding a New Event
+### Adding a New Event **[IMPLEMENTED]**
+
+**Implementation**: See `app/core/events.py` for examples
 
 ```python
 # 1. Define event (app/core/events.py)
@@ -535,7 +564,7 @@ def _on_item_selected(self, event: ItemSelected):
     # React to selection
 ```
 
-### Adding a New Service
+### Adding a New Service **[PLANNED - Phase 8]**
 
 ```python
 # 1. Define protocol (app/services/protocols.py)
@@ -582,7 +611,7 @@ class MockMyService(MyService):
 container.register(MyService, MyServiceImpl, singleton=True)
 ```
 
-### Adding a Keyboard Shortcut
+### Adding a Keyboard Shortcut **[PLANNED - Phase 7]**
 
 ```python
 # 1. Register shortcut (in main_window.py _setup_shortcuts)
@@ -598,7 +627,7 @@ def _show_my_panel(self):
     self.sidebar.activate_panel("my_panel")
 ```
 
-### Adding a Command to Palette
+### Adding a Command to Palette **[PLANNED - Phase 7]**
 
 ```python
 # 1. Register command (app/core/commands.py)

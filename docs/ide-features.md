@@ -1,5 +1,15 @@
 # VSCode-Like IDE Features
 
+**Status Overview**: All IDE features described in this document are **[PLANNED]** for future phases.
+
+- **Core Layout** - Phase 6 (Panel System)
+- **Command Palettes** - Phase 7 (Keyboard & Commands)
+- **Settings** - Phase 11 (Settings System)
+- **Search** - Phase 7 (Keyboard & Commands)
+- **Panels** - Phase 6 (Panel System)
+- **Notifications** - Phase 5 (Feedback Components)
+- **Welcome** - Phase 2 (Core UI Components)
+
 This document describes the out-of-the-box IDE-like features and components that should be included in the template to provide a professional, VSCode-inspired user experience.
 
 ## Overview
@@ -36,9 +46,9 @@ The template should feel like a modern IDE from the start, with all the UX patte
 
 ---
 
-## 1. Core Layout Components
+## 1. Core Layout Components **[PLANNED - Phase 6]**
 
-### 1.1 Activity Bar
+### 1.1 Activity Bar **[PLANNED]**
 
 The leftmost vertical bar with icon buttons for switching views.
 
@@ -99,7 +109,7 @@ class ActivityBar(QWidget):
 - Drag-to-reorder items
 - Bottom section for settings/account
 
-### 1.2 Sidebar
+### 1.2 Sidebar **[PLANNED]**
 
 The panel area next to the activity bar.
 
@@ -147,7 +157,7 @@ class Sidebar(QWidget):
 - Collapse/expand animation
 - Secondary sidebar support (right side)
 
-### 1.3 Bottom Panel
+### 1.3 Bottom Panel **[PLANNED]**
 
 Tabbed panel at the bottom for terminal, output, problems, etc.
 
@@ -205,7 +215,7 @@ class BottomPanel(QWidget):
 - Keyboard navigation between tabs
 - Default tabs: Terminal, Output, Problems
 
-### 1.4 Editor Area
+### 1.4 Editor Area **[PLANNED]**
 
 Main content area with tabs and split support.
 
@@ -272,7 +282,7 @@ class EditorArea(QWidget):
 - Pin tabs
 - Tab context menu (close others, close to right, etc.)
 
-### 1.5 Status Bar
+### 1.5 Status Bar **[PLANNED]**
 
 Bottom bar showing status information.
 
@@ -329,9 +339,9 @@ class StatusBar(QWidget):
 
 ---
 
-## 2. Command & Navigation Palettes
+## 2. Command & Navigation Palettes **[PLANNED - Phase 7]**
 
-### 2.1 Command Palette (Ctrl+Shift+P)
+### 2.1 Command Palette (Ctrl+Shift+P) **[PLANNED]**
 
 Fuzzy-searchable command launcher.
 
@@ -498,9 +508,9 @@ class GoToLine(QDialog):
 
 ---
 
-## 3. Settings & Configuration
+## 3. Settings & Configuration **[PLANNED - Phase 11]**
 
-### 3.1 Settings Editor (Ctrl+,)
+### 3.1 Settings Editor (Ctrl+,) **[PLANNED]**
 
 GUI for editing settings.
 
@@ -670,9 +680,9 @@ class ThemePicker(QDialog):
 
 ---
 
-## 4. Search & Find
+## 4. Search & Find **[PLANNED - Phase 7]**
 
-### 4.1 Find in File (Ctrl+F)
+### 4.1 Find in File (Ctrl+F) **[PLANNED]**
 
 In-editor find.
 
@@ -783,9 +793,9 @@ class SearchPanel(QWidget):
 
 ---
 
-## 5. Panels & Views
+## 5. Panels & Views **[PLANNED - Phase 6]**
 
-### 5.1 File Explorer Panel
+### 5.1 File Explorer Panel **[PLANNED]**
 
 File tree with operations.
 
@@ -1005,9 +1015,9 @@ class TerminalPanel(QWidget):
 
 ---
 
-## 6. Notifications & Feedback
+## 6. Notifications & Feedback **[PLANNED - Phase 5]**
 
-### 6.1 Toast Notifications
+### 6.1 Toast Notifications **[PLANNED]**
 
 Non-blocking notifications.
 
@@ -1151,9 +1161,9 @@ class ProgressBar(QWidget):
 
 ---
 
-## 7. Welcome & Onboarding
+## 7. Welcome & Onboarding **[PLANNED - Phase 2]**
 
-### 7.1 Welcome Page
+### 7.1 Welcome Page **[PLANNED]**
 
 Start page shown on launch.
 
@@ -1227,9 +1237,9 @@ class Walkthrough(QWidget):
 
 ---
 
-## 8. Context Menus
+## 8. Context Menus **[PLANNED - Phase 2]**
 
-### 8.1 Context Menu Builder
+### 8.1 Context Menu Builder **[PLANNED]**
 
 ```python
 # components/context_menu.py
@@ -1312,9 +1322,9 @@ class StandardMenus:
 
 ---
 
-## 9. Drag and Drop
+## 9. Drag and Drop **[PLANNED - Phase 6]**
 
-### 9.1 Tab Drag and Drop
+### 9.1 Tab Drag and Drop **[PLANNED]**
 
 ```python
 # components/tab_drag.py
@@ -1347,7 +1357,7 @@ class FileDropMixin:
 
 ---
 
-## 10. Breadcrumbs
+## 10. Breadcrumbs **[PLANNED - Phase 6]**
 
 Navigation breadcrumbs above editor.
 
