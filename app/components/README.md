@@ -123,13 +123,117 @@ These rules must hold at all times:
 | EventBus over signals       | Decoupled observers, testable isolation  | Extra event class definitions          |
 | QTabBar + QStackedWidget    | Full styling control, badge support      | ~50 lines of manual tab index wiring   |
 
+## Component Types
+
+The component library includes three categories beyond the core shell:
+
+### Input Components
+
+Buttons, form fields, and interactive controls that accept user input.
+
+- **Button** (button.py): Variants (primary, secondary, ghost, danger), sizes (small, medium, large), loading state with "..." suffix
+- **IconButton** (icon_button.py): Uses Icon.as_qicon() for rendering, variant support
+- **Input** (input.py): QLineEdit wrapper with prefix/suffix icons, error border, optional clear button (visible only when text present)
+- **Select** (select.py): Custom dropdown with SelectOption dataclass, case-insensitive search, value_changed signal
+- **Checkbox** (checkbox.py): Label-clickable toggle, optional description text, indeterminate state support
+- **Switch** (switch.py): Custom-painted toggle (40x20px track, 16x16px knob), label positioning
+
+**Why minimal EventBus**: Simple input components emit Qt signals to parent widgets rather than EventBus events. EventBus is reserved for cross-component communication. This matches Qt patterns and simplifies integration.
+
+### Display Components
+
+Read-only widgets for presenting information and status.
+
+- **Badge** (badge.py): 5 variants mapped to theme colors (default, accent, success, warning, error), 2 sizes (small 16px, default 20px)
+- **Tag** (tag.py): Composite widget with Icon + QLabel + optional remove button. Signals are mutually exclusive: `clicked` fires on tag body, `removed` fires only on X button.
+- **Tooltip** (tooltip.py): Static helper using `setToolTip()` with optional description (formats as `<b>title</b><br/>description`)
+
+**Why Badge variants use semantic colors**: Badge variants map to theme semantic tokens (success, warning, error) rather than arbitrary colors. This ensures badges automatically reflect theme intent and work across dark/light themes without component-specific color logic.
+
+### Layout Components
+
+Containers and structural elements for organizing content.
+
+- **Card** (card.py): Optional header (title/subtitle/icon), content area, optional footer. Collapsible state toggles content visibility with arrow icon rotation.
+- **Divider** (divider.py): QFrame with horizontal (default) or vertical orientation. Text overlay uses line-label-line pattern (left QFrame, QLabel, right QFrame).
+
+**Why Card starts expanded**: Users expect to see content initially when a card renders. Collapse is an opt-in action for managing screen space. Expanded-by-default provides better discoverability without requiring user action.
+
+## Design Decisions
+
+### No Shared Base Component Class
+
+Each component has a different Qt base (QPushButton, QLabel, QWidget, QFrame). Forcing a common base class would require awkward adapter layers.
+
+**Rationale**: Dependency injection provides the same benefits (testability, service access) without inheritance complexity. Components share patterns (constructor DI, `_apply_theme()`, theme_changed signal) but not base classes.
+
+### IconButton Uses Existing Icon Class
+
+IconButton calls `Icon.as_qicon(name, size, color)` for rendering rather than implementing custom icon logic.
+
+**Rationale**: Icon class is implemented in Phase 2 foundation (app/components/icon.py). Reusing Icon ensures consistent Font Awesome rendering and theme-aware color updates without duplicating icon mapping logic. This is an invariant: IconButton MUST NOT implement separate icon rendering.
+
+### Input Clear Button Visibility
+
+Input clear button (X) is hidden when the field is empty and appears only when text is present.
+
+**Rationale**: Reduces visual clutter in empty fields. Clear button appears when needed (matching VSCode/Chrome patterns). This provides affordance without permanent UI noise.
+
+### Select Search: Case-Insensitive Substring
+
+Select search filtering uses `text.lower() in opt.label.lower()` rather than fuzzy matching or prefix-only.
+
+**Rationale**: Substring matching is predictable and simple to implement. Case-insensitive prevents user frustration with capitalization mismatches. Fuzzy matching would add complexity without significant UX benefit for a component template.
+
+### Tag Signals: Mutually Exclusive
+
+Tag `clicked` signal fires on tag body click. Tag `removed` signal fires only on remove button click. These never both fire for a single interaction.
+
+**Rationale**: Prevents parent widgets from handling both events for one user action. Clear interaction contract: clicking the tag body is different from clicking the remove button. Parent code can distinguish selection from deletion without additional state tracking.
+
+### Button Loading State: Disable + Text Suffix
+
+Button loading state appends " ..." to button text and disables the button rather than showing a spinner icon.
+
+**Rationale**: Text-based loading indicator matches VSCode button pattern and requires no custom painting or animation. Disabling prevents double-clicks during async operations. The limitation is less visual sophistication, but this is acceptable for a template focused on simplicity.
+
+### Switch Custom Painting
+
+Switch uses custom QPainter rendering (40x20px track, 16x16px knob, ellipse drawing) rather than styled Qt widgets.
+
+**Rationale**: QCheckBox styled as a switch has severe QSS limitations in Qt. Custom painting provides full control over colors, sizing, and theme integration. The cost is ~30 lines of paintEvent code, which is acceptable given the visual consistency achieved.
+
+### Card Collapse: No Animation
+
+Card `toggle_collapsed()` immediately shows/hides content without animation.
+
+**Rationale**: Qt animations require QPropertyAnimation setup and timing coordination. Immediate visibility toggle provides functional collapse/expand without animation complexity. Future enhancement could add animation via QPropertyAnimation on content widget height.
+
+### Divider Text Overlay: Line-Label-Line
+
+Divider with text uses HBoxLayout with (QFrame, QLabel, QFrame) rather than absolute positioning.
+
+**Rationale**: Layout-based positioning automatically centers the label and stretches lines to fill available space. Absolute positioning would require manual geometry calculations on resize. This pattern is simpler and works with any parent layout.
+
+## Invariants
+
+Component-specific rules that must hold:
+
+- **IconButton icon rendering**: MUST use `Icon.as_qicon()`, never implement separate icon logic
+- **Input clear button**: Visible only when text is non-empty (controlled by textChanged signal)
+- **Tag signals**: `clicked` and `removed` are mutually exclusive per interaction
+- **Badge variants**: MUST map to theme semantic colors (never hardcoded colors)
+- **Switch dimensions**: 40x20px track, 16x16px knob, knob positions at x=2 (off) or x=22 (on)
+- **Card expanded default**: Collapsible cards start with content visible (expanded=True)
+- **Theme propagation**: All components connect to `theme_manager.theme_changed` and call `_apply_theme()`
+
 ## Adding New Components
 
 Follow this pattern when creating new UI components:
 
 1. **Constructor receives services**: Inject EventBus, StateManager, ThemeManager via constructor with type hints (DI container wires automatically)
 2. **Use theme tokens**: Never hardcode colors; use `theme_manager.current.colors.*` and `theme_manager.current.fonts.*`
-3. **Emit events, not signals**: For cross-component communication, define frozen dataclass events and publish via EventBus
-4. **State slice pattern**: Create Pydantic state model and StateSlice for any persistent configuration (width, position, visibility, etc.)
+3. **Emit events, not signals**: For cross-component communication, define frozen dataclass events and publish via EventBus. For parent-child communication, Qt signals are sufficient.
+4. **State slice pattern**: Create Pydantic state model and StateSlice for any persistent configuration (width, position, visibility, etc.). Simple components (Button, Badge) do not need StateManager.
 5. **ScopedEventBus**: Always use `scoped()` for subscriptions in QObject subclasses
 6. **QSS from theme**: Apply QSS in `_apply_theme()` method, connect to `theme_manager.theme_changed`

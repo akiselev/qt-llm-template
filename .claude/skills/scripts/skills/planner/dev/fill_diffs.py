@@ -92,7 +92,7 @@ STEPS = {
 }
 
 
-def step_1_handler(step_info, total_steps, module_path, qr_iteration, qr_fail):
+def step_1_handler(step_info, total_steps, module_path, qr_iteration, qr_fail, **kwargs):
     """Handler for step 1 (normal or fix mode)."""
     if qr_fail:
         banner = render(W.el("state_banner", checkpoint="DEV-FILL-DIFFS", iteration=str(qr_iteration), mode="fix").build(), XMLRenderer())
