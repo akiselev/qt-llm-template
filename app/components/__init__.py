@@ -15,6 +15,7 @@ from app.components.checkbox import Checkbox
 from app.components.switch import Switch
 from app.components.card import Card
 from app.components.divider import Divider
+from app.components.status_bar import StatusBar, StatusBarItem
 
 __all__ = [
     "Icon",
@@ -22,6 +23,8 @@ __all__ = [
     "ActivityBarItem",
     "Sidebar",
     "BottomPanel",
+    "StatusBar",
+    "StatusBarItem",
     "Button",
     "IconButton",
     "Input",

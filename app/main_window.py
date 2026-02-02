@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QSplitter,
 )
 
-from app.components import ActivityBar, ActivityBarItem, Sidebar, BottomPanel
+from app.components import ActivityBar, ActivityBarItem, Sidebar, BottomPanel, StatusBar, StatusBarItem
 from app.config import WindowState
 from app.core.container import Container
 from app.core.events import EventBus
@@ -83,6 +83,11 @@ class MainWindow(QMainWindow):
 
         main_layout.addLayout(content_layout)
 
+        self.status_bar = StatusBar(
+            self.event_bus, self.state_manager, self.theme_manager
+        )
+        main_layout.addWidget(self.status_bar)
+
         self._register_panels()
 
     def _create_placeholder(self, text: str) -> QLabel:
@@ -125,6 +130,19 @@ class MainWindow(QMainWindow):
 
         self.activity_bar.set_selected("files")
         self.sidebar.show_panel("files")
+
+        self.status_bar.add_item(
+            StatusBarItem("branch", "main", tooltip="Current branch", alignment="left", priority=0)
+        )
+        self.status_bar.add_item(
+            StatusBarItem("errors", "0 Errors", tooltip="Error count", alignment="left", priority=10)
+        )
+        self.status_bar.add_item(
+            StatusBarItem("encoding", "UTF-8", tooltip="File encoding", alignment="right", priority=10)
+        )
+        self.status_bar.add_item(
+            StatusBarItem("line_col", "Ln 1, Col 1", tooltip="Cursor position", alignment="right", priority=0)
+        )
 
     def _apply_theme(self) -> None:
         """Apply the current theme."""
