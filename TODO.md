@@ -7,17 +7,18 @@
 
 ---
 
-## Phase 1: Core Infrastructure - [COMPLETE]
+## Phase 1: Core Infrastructure - [PARTIALLY COMPLETE]
 
 **Prerequisites:** None (foundation phase)
+**Note:** DI Container, Event Bus, State Manager, and Theme System are implemented. MVVM, Logging, Error Handling, and Service protocols are planned but NOT yet implemented.
 
 ### Dependency Injection & Services
 [X] Implement type-safe DI Container (app/core/container.py)
-[X] Create service protocols (app/services/protocols.py)
-[X] Add FileService protocol and implementation
-[X] Add StorageService protocol and implementation
-[X] Add NotificationService protocol and implementation
-[X] Create mock services for testing (app/services/testing.py)
+[ ] Create service protocols (app/services/protocols.py) — NOT YET IMPLEMENTED
+[ ] Add FileService protocol and implementation — NOT YET IMPLEMENTED
+[ ] Add StorageService protocol and implementation — NOT YET IMPLEMENTED
+[ ] Add NotificationService protocol and implementation — NOT YET IMPLEMENTED
+[ ] Create mock services for testing (app/services/testing.py) — NOT YET IMPLEMENTED
 [X] Implement service registration system
 [X] Add auto-wiring for constructor injection
 
@@ -55,83 +56,83 @@
 [X] Add runtime theme switching
 [X] Add theme change signals
 
-### MVVM Base Classes
-[X] Create BaseViewModel (app/viewmodels/base.py)
-[X] Implement observable property decorator
-[X] Add computed property support
-[X] Implement command pattern with can_execute
-[X] Create CollectionViewModel
-[X] Add property binding utilities
-[X] Implement two-way binding helpers
-[X] Add error handling signals
+### MVVM Base Classes (NOT YET IMPLEMENTED - planned)
+[ ] Create BaseViewModel (app/viewmodels/base.py)
+[ ] Implement observable property decorator
+[ ] Add computed property support
+[ ] Implement command pattern with can_execute
+[ ] Create CollectionViewModel
+[ ] Add property binding utilities
+[ ] Implement two-way binding helpers
+[ ] Add error handling signals
 
-### Logging & Observability
-[X] Implement AppLogger (app/core/logging.py)
-[X] Create LogConfig with Pydantic
-[X] Add structured logging support
-[X] Implement MCPLogHandler for test inspection
-[X] Add log filtering and querying
-[X] Create standard loggers for modules
-[X] Add performance logging utilities
-[X] Implement log rotation
+### Logging & Observability (NOT YET IMPLEMENTED - planned)
+[ ] Implement AppLogger (app/core/logging.py)
+[ ] Create LogConfig with Pydantic
+[ ] Add structured logging support
+[ ] Implement MCPLogHandler for test inspection
+[ ] Add log filtering and querying
+[ ] Create standard loggers for modules
+[ ] Add performance logging utilities
+[ ] Implement log rotation
 
-### Error Handling
-[X] Create AppError model (app/core/errors.py)
-[X] Implement ErrorHandler with recovery
-[X] Add ErrorSeverity enum
-[X] Create error context manager
-[X] Implement ErrorOccurred event
-[X] Add recovery action registration
-[X] Create ErrorDialog component
-[X] Add error toast notifications
+### Error Handling (NOT YET IMPLEMENTED - planned)
+[ ] Create AppError model (app/core/errors.py)
+[ ] Implement ErrorHandler with recovery
+[ ] Add ErrorSeverity enum
+[ ] Create error context manager
+[ ] Implement ErrorOccurred event
+[ ] Add recovery action registration
+[ ] Create ErrorDialog component
+[ ] Add error toast notifications
 
 ---
 
-## Phase 2: Core UI Components - [PLANNED]
+## Phase 2: Core UI Components - [MOSTLY COMPLETE]
 
 **Prerequisites:** Phase 1 (Core Infrastructure)
 
 ### Main Window & Layout
-[ ] Implement MainWindow (app/main_window.py)
-[ ] Create main layout structure
+[X] Implement MainWindow (app/main_window.py)
+[X] Create main layout structure
 [ ] Add menu bar
-[ ] Integrate ActivityBar
-[ ] Integrate Sidebar
-[ ] Integrate BottomPanel
+[X] Integrate ActivityBar
+[X] Integrate Sidebar
+[X] Integrate BottomPanel
 [ ] Integrate StatusBar
-[ ] Add window state persistence
+[X] Add window state persistence
 [ ] Implement keyboard shortcuts
-[ ] Add theme application
+[X] Add theme application
 
 ### Activity Bar
-[ ] Create ActivityBar component (app/components/activity_bar.py)
-[ ] Implement ActivityBarItem model
-[ ] Add icon button rendering
-[ ] Add tooltip support
-[ ] Implement badge notifications
-[ ] Add selection state
+[X] Create ActivityBar component (app/components/activity_bar.py)
+[X] Implement ActivityBarItem model
+[X] Add icon button rendering
+[X] Add tooltip support
+[X] Implement badge notifications
+[X] Add selection state
 [ ] Implement item reordering
 [ ] Add context menu support
 
 ### Sidebar
-[ ] Create Sidebar component (app/components/sidebar.py)
-[ ] Implement panel registration
-[ ] Add panel switching
-[ ] Implement resize handle
-[ ] Add width persistence
+[X] Create Sidebar component (app/components/sidebar.py)
+[X] Implement panel registration
+[X] Add panel switching
+[X] Implement resize handle
+[X] Add width persistence
 [ ] Implement collapse/expand animation
 [ ] Add secondary sidebar support
 [ ] Create BasePanel class
 
 ### Bottom Panel
-[ ] Create BottomPanel component (app/components/bottom_panel.py)
-[ ] Implement tab bar
-[ ] Add tab switching
-[ ] Implement resize handle
+[X] Create BottomPanel component (app/components/bottom_panel.py)
+[X] Implement tab bar
+[X] Add tab switching
+[X] Implement resize handle
 [ ] Add maximize/restore
-[ ] Implement badge counts
-[ ] Add height persistence
-[ ] Create default tabs (Terminal, Output, Problems)
+[X] Implement badge counts
+[X] Add height persistence
+[X] Create default tabs (Terminal, Output, Problems)
 
 ### Status Bar
 [ ] Create StatusBar component (app/components/status_bar.py)
@@ -154,64 +155,62 @@
 [ ] Support prefix modes (>, @, :, #)
 
 ### Icon System
-[ ] Create IconRegistry (app/components/icons.py)
-[ ] Implement Icon widget
-[ ] Add Font Awesome support
-[ ] Implement IconButton
-[ ] Add icon loading from fonts
-[ ] Create icon name aliases
-[ ] Add color and size variants
+[X] Create Icon widget (app/components/icon.py)
+[X] Add Font Awesome support via QFont Unicode
+[X] Implement IconButton (app/components/icon_button.py)
+[ ] Create IconRegistry with icon name aliases
+[ ] Add icon loading from fonts (resource files)
 [ ] Generate icons.yml metadata
 
 ---
 
-## Phase 3: Input Components - [PLANNED]
+## Phase 3: Input Components - [MOSTLY COMPLETE]
 
 **Prerequisites:** Phase 2 (Core UI Components, Icon System)
 
 ### Button Components
-[ ] Create Button component (app/components/button.py)
-[ ] Add variants (primary, secondary, ghost, danger)
-[ ] Add sizes (sm, md, lg)
-[ ] Implement icon support
-[ ] Add loading state
-[ ] Implement IconButton separately
+[X] Create Button component (app/components/button.py)
+[X] Add variants (primary, secondary, ghost, danger)
+[X] Add sizes (sm, md, lg)
+[X] Implement icon support
+[X] Add loading state
+[X] Implement IconButton separately (app/components/icon_button.py)
 [ ] Add keyboard shortcuts display
-[ ] Apply theme styling
+[X] Apply theme styling
 
 ### Input Components
-[ ] Create Input component (app/components/input.py)
-[ ] Add placeholder support
+[X] Create Input component (app/components/input.py)
+[X] Add placeholder support
 [ ] Implement password mode
-[ ] Add prefix/suffix icons
-[ ] Implement clearable mode
-[ ] Add error state
+[X] Add prefix/suffix icons
+[X] Implement clearable mode
+[X] Add error state
 [ ] Add loading state
 [ ] Create TextArea component
 
 ### Select & Dropdown
-[ ] Create Select component (app/components/select.py)
-[ ] Implement SelectOption model
+[X] Create Select component (app/components/select.py)
+[X] Implement SelectOption model
 [ ] Add icon support
-[ ] Implement searchable mode
+[X] Implement searchable mode
 [ ] Add clearable mode
 [ ] Add group support
-[ ] Implement value change signals
+[X] Implement value change signals
 [ ] Add keyboard navigation
 
 ### Checkbox & Radio
-[ ] Create Checkbox component (app/components/checkbox.py)
-[ ] Add label and description
-[ ] Implement indeterminate state
+[X] Create Checkbox component (app/components/checkbox.py)
+[X] Add label and description
+[X] Implement indeterminate state
 [ ] Create RadioGroup component
 [ ] Add orientation support
 [ ] Implement value binding
-[ ] Apply theme styling
+[X] Apply theme styling
 
 ### Switch & Slider
-[ ] Create Switch component (app/components/switch.py)
+[X] Create Switch component (app/components/switch.py)
 [ ] Add label positioning
-[ ] Implement toggled signal
+[X] Implement toggled signal
 [ ] Create Slider component
 [ ] Add value labels
 [ ] Implement NumberInput/Spinbox
@@ -255,14 +254,14 @@
 [ ] Implement column alignment
 
 ### Badge, Tag, Avatar
-[ ] Create Badge component
-[ ] Implement variants
-[ ] Create Tag/Chip component
-[ ] Add removable tags
+[X] Create Badge component (app/components/badge.py)
+[X] Implement variants (default, accent, success, warning, error)
+[X] Create Tag/Chip component (app/components/tag.py)
+[X] Add removable tags
 [ ] Create Avatar component
 [ ] Add image support
 [ ] Add initials fallback
-[ ] Apply theme styling
+[X] Apply theme styling
 
 ---
 
@@ -271,14 +270,14 @@
 **Prerequisites:** Phase 3 (Input Components), Phase 4 (Data Display Components)
 
 ### Layout Components
-[ ] Create Card component (app/components/card.py)
-[ ] Add collapsible support
+[X] Create Card component (app/components/card.py)
+[X] Add collapsible support
 [ ] Create Collapsible/Accordion
 [ ] Implement Tabs component
 [ ] Add tab styles (default, pills, underline)
 [ ] Create Splitter with persistence
 [ ] Implement ScrollArea
-[ ] Create Divider/Spacer utilities
+[X] Create Divider/Spacer utilities (app/components/divider.py)
 
 ### Feedback Components
 [ ] Create Alert/Banner component
@@ -286,7 +285,7 @@
 [ ] Create ToastNotification (app/components/toast.py)
 [ ] Implement ToastManager
 [ ] Add progress toasts
-[ ] Create Tooltip helper
+[X] Create Tooltip helper (app/components/tooltip.py)
 [ ] Implement Popover
 [ ] Create LoadingOverlay
 
