@@ -1,6 +1,7 @@
 """Main application window."""
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QLabel,
     QMainWindow,
@@ -11,6 +12,7 @@ from PySide6.QtWidgets import (
 )
 
 from app.components import ActivityBar, ActivityBarItem, Sidebar, BottomPanel
+from app.components.command_palette import Command, CommandPalette
 from app.config import WindowState
 from app.core.container import Container
 from app.core.events import EventBus
@@ -85,6 +87,16 @@ class MainWindow(QMainWindow):
 
         self._register_panels()
 
+        # Command Palette
+        self.command_palette = CommandPalette(
+            self.event_bus, self.theme_manager, parent=self
+        )
+        self._register_default_commands()
+
+        # Keyboard shortcuts
+        shortcut = QShortcut(QKeySequence("Ctrl+Shift+P"), self)
+        shortcut.activated.connect(lambda: self.command_palette.open(">"))
+
     def _create_placeholder(self, text: str) -> QLabel:
         """Create a themed placeholder label.
 
@@ -125,6 +137,52 @@ class MainWindow(QMainWindow):
 
         self.activity_bar.set_selected("files")
         self.sidebar.show_panel("files")
+
+    def _register_default_commands(self) -> None:
+        """Register built-in commands in the command palette."""
+        self.command_palette.register_command(
+            Command(
+                id="workbench.action.toggleTheme",
+                title="Toggle Dark/Light Theme",
+                category="Preferences",
+                callback=self._toggle_theme,
+            )
+        )
+        self.command_palette.register_command(
+            Command(
+                id="workbench.action.toggleSidebar",
+                title="Toggle Sidebar Visibility",
+                category="View",
+                callback=lambda: self.sidebar.setVisible(not self.sidebar.isVisible()),
+            )
+        )
+        self.command_palette.register_command(
+            Command(
+                id="workbench.action.toggleBottomPanel",
+                title="Toggle Bottom Panel",
+                category="View",
+                callback=lambda: self.bottom_panel.setVisible(
+                    not self.bottom_panel.isVisible()
+                ),
+            )
+        )
+        self.command_palette.register_command(
+            Command(
+                id="workbench.action.showCommands",
+                title="Show All Commands",
+                category="View",
+                shortcut="Ctrl+Shift+P",
+                callback=lambda: self.command_palette.open(">"),
+            )
+        )
+
+    def _toggle_theme(self) -> None:
+        """Toggle between dark and light themes."""
+        current = self.theme_manager.current
+        if current and current.name == "dark":
+            self.theme_manager.set_theme("light")
+        else:
+            self.theme_manager.set_theme("dark")
 
     def _apply_theme(self) -> None:
         """Apply the current theme."""
