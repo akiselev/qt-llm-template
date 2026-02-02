@@ -9,6 +9,7 @@ from app.components.input import Input
 from app.components.select import Select, SelectOption
 from app.components.checkbox import Checkbox
 from app.components.switch import Switch
+from app.components.textarea import TextArea
 
 
 class TestButton:
@@ -207,3 +208,101 @@ class TestSwitch:
         switch_right = Switch("Test", label_position="right", theme_manager=theme_manager)
         assert switch_left._label.text() == "Test"
         assert switch_right._label.text() == "Test"
+
+
+class TestTextArea:
+    """Tests for TextArea component."""
+
+    def test_textarea_creation(self, qapp, theme_manager):
+        """Test textarea creation with placeholder."""
+        textarea = TextArea(placeholder="Enter text", theme_manager=theme_manager)
+        assert textarea._text_edit.placeholderText() == "Enter text"
+
+    def test_textarea_value(self, qapp, theme_manager):
+        """Test textarea value property."""
+        textarea = TextArea(theme_manager=theme_manager)
+        textarea.value = "Hello\nWorld"
+        assert textarea.value == "Hello\nWorld"
+
+    def test_textarea_error(self, qapp, theme_manager):
+        """Test textarea error display."""
+        textarea = TextArea(theme_manager=theme_manager)
+        textarea.show()
+        textarea.set_error("Required field")
+        assert textarea._error_label.isVisible()
+        assert textarea._error_label.text() == "Required field"
+
+        textarea.set_error(None)
+        assert not textarea._error_label.isVisible()
+
+    def test_textarea_initial_error(self, qapp, theme_manager):
+        """Test textarea with initial error."""
+        textarea = TextArea(error="Cannot be empty", theme_manager=theme_manager)
+        textarea.show()
+        assert textarea._error_label.isVisible()
+        assert textarea._error_label.text() == "Cannot be empty"
+
+    def test_textarea_rows(self, qapp, theme_manager):
+        """Test textarea respects initial row count."""
+        small = TextArea(rows=2, theme_manager=theme_manager)
+        large = TextArea(rows=10, theme_manager=theme_manager)
+        assert small._text_edit.maximumHeight() < large._text_edit.maximumHeight()
+
+    def test_textarea_auto_grow(self, qapp, theme_manager):
+        """Test textarea auto-grows with content."""
+        textarea = TextArea(rows=2, auto_grow=True, theme_manager=theme_manager)
+        initial_height = textarea._text_edit.maximumHeight()
+
+        textarea.value = "\n".join(["line"] * 10)
+        grown_height = textarea._text_edit.maximumHeight()
+        assert grown_height > initial_height
+
+    def test_textarea_max_rows(self, qapp, theme_manager):
+        """Test textarea respects max_rows limit."""
+        textarea = TextArea(rows=2, max_rows=5, auto_grow=True, theme_manager=theme_manager)
+        textarea.value = "\n".join(["line"] * 20)
+        capped_height = textarea._text_edit.maximumHeight()
+
+        unlimited = TextArea(rows=2, auto_grow=True, theme_manager=theme_manager)
+        unlimited.value = "\n".join(["line"] * 20)
+        unlimited_height = unlimited._text_edit.maximumHeight()
+
+        assert capped_height < unlimited_height
+
+    def test_textarea_no_auto_grow(self, qapp, theme_manager):
+        """Test textarea with auto_grow disabled stays fixed."""
+        textarea = TextArea(rows=3, auto_grow=False, theme_manager=theme_manager)
+        initial_height = textarea._text_edit.maximumHeight()
+
+        textarea.value = "\n".join(["line"] * 20)
+        assert textarea._text_edit.maximumHeight() == initial_height
+
+    def test_textarea_read_only(self, qapp, theme_manager):
+        """Test textarea read-only mode."""
+        textarea = TextArea(read_only=True, theme_manager=theme_manager)
+        assert textarea.read_only is True
+
+        textarea.read_only = False
+        assert textarea.read_only is False
+
+    def test_textarea_disabled(self, qapp, theme_manager):
+        """Test textarea disabled state."""
+        textarea = TextArea(disabled=True, theme_manager=theme_manager)
+        assert not textarea._text_edit.isEnabled()
+
+    def test_textarea_text_changed_signal(self, qapp, theme_manager):
+        """Test textarea emits text_changed signal."""
+        textarea = TextArea(theme_manager=theme_manager)
+        received = []
+        textarea.text_changed.connect(lambda t: received.append(t))
+
+        textarea.value = "hello"
+        assert "hello" in received
+
+    def test_textarea_theme_switch(self, qapp, theme_manager):
+        """Test textarea theme switching."""
+        textarea = TextArea(theme_manager=theme_manager)
+        theme_manager.set_theme("dark")
+        assert textarea._text_edit.styleSheet() != ""
+        theme_manager.set_theme("light")
+        assert textarea._text_edit.styleSheet() != ""
