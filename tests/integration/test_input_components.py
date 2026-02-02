@@ -9,6 +9,9 @@ from app.components.input import Input
 from app.components.select import Select, SelectOption
 from app.components.checkbox import Checkbox
 from app.components.switch import Switch
+from app.components.radio_group import RadioGroup
+from app.components.slider import Slider
+from app.components.number_input import NumberInput
 
 
 class TestButton:
@@ -207,3 +210,180 @@ class TestSwitch:
         switch_right = Switch("Test", label_position="right", theme_manager=theme_manager)
         assert switch_left._label.text() == "Test"
         assert switch_right._label.text() == "Test"
+
+
+class TestRadioGroup:
+    """Tests for RadioGroup component."""
+
+    def test_radio_group_creation(self, qapp, theme_manager):
+        """Test radio group creation with options."""
+        options = [("opt1", "Option 1"), ("opt2", "Option 2")]
+        radio = RadioGroup(options, theme_manager=theme_manager)
+        assert len(radio._buttons) == 2
+
+    def test_radio_group_initial_value(self, qapp, theme_manager):
+        """Test radio group initial value selection."""
+        options = [("opt1", "Option 1"), ("opt2", "Option 2")]
+        radio = RadioGroup(options, value="opt2", theme_manager=theme_manager)
+        assert radio.value == "opt2"
+
+    def test_radio_group_value_changed(self, qapp, theme_manager):
+        """Test radio group value change signal."""
+        options = [("opt1", "Option 1"), ("opt2", "Option 2")]
+        radio = RadioGroup(options, value="opt1", theme_manager=theme_manager)
+
+        received_values = []
+        radio.value_changed.connect(lambda v: received_values.append(v))
+
+        radio.value = "opt2"
+        assert "opt2" in received_values
+
+    def test_radio_group_no_initial_value(self, qapp, theme_manager):
+        """Test radio group with no initial selection."""
+        options = [("opt1", "Option 1"), ("opt2", "Option 2")]
+        radio = RadioGroup(options, theme_manager=theme_manager)
+        assert radio.value is None
+
+    def test_radio_group_horizontal(self, qapp, theme_manager):
+        """Test radio group horizontal orientation."""
+        options = [("a", "A"), ("b", "B")]
+        radio = RadioGroup(options, orientation="horizontal", theme_manager=theme_manager)
+        assert len(radio._buttons) == 2
+
+    def test_radio_group_label(self, qapp, theme_manager):
+        """Test radio group with label."""
+        options = [("a", "A"), ("b", "B")]
+        radio = RadioGroup(options, label="Pick one", theme_manager=theme_manager)
+        assert radio._label is not None
+        assert radio._label.text() == "Pick one"
+
+    def test_radio_group_theme_switch(self, qapp, theme_manager):
+        """Test radio group theme switching."""
+        options = [("a", "A"), ("b", "B")]
+        radio = RadioGroup(options, theme_manager=theme_manager)
+        theme_manager.set_theme("dark")
+        theme_manager.set_theme("light")
+        # Should not raise
+
+
+class TestSlider:
+    """Tests for Slider component."""
+
+    def test_slider_creation(self, qapp, theme_manager):
+        """Test slider creation with defaults."""
+        slider = Slider(theme_manager=theme_manager)
+        assert slider.value == 0
+
+    def test_slider_initial_value(self, qapp, theme_manager):
+        """Test slider with initial value."""
+        slider = Slider(min_val=0, max_val=100, value=50, theme_manager=theme_manager)
+        assert slider.value == 50
+
+    def test_slider_value_changed(self, qapp, theme_manager):
+        """Test slider value change signal."""
+        slider = Slider(min_val=0, max_val=100, theme_manager=theme_manager)
+
+        received_values = []
+        slider.value_changed.connect(lambda v: received_values.append(v))
+
+        slider.value = 75
+        assert 75 in received_values
+
+    def test_slider_label(self, qapp, theme_manager):
+        """Test slider with label."""
+        slider = Slider(label="Volume", theme_manager=theme_manager)
+        assert slider._label is not None
+        assert slider._label.text() == "Volume"
+
+    def test_slider_show_value(self, qapp, theme_manager):
+        """Test slider value display."""
+        slider = Slider(value=42, show_value=True, theme_manager=theme_manager)
+        assert slider._value_label is not None
+        assert slider._value_label.text() == "42"
+
+    def test_slider_value_label_updates(self, qapp, theme_manager):
+        """Test slider value label updates on change."""
+        slider = Slider(show_value=True, theme_manager=theme_manager)
+        slider.value = 60
+        assert slider._value_label.text() == "60"
+
+    def test_slider_theme_switch(self, qapp, theme_manager):
+        """Test slider theme switching."""
+        slider = Slider(label="Test", show_value=True, theme_manager=theme_manager)
+        theme_manager.set_theme("dark")
+        theme_manager.set_theme("light")
+
+
+class TestNumberInput:
+    """Tests for NumberInput component."""
+
+    def test_number_input_creation(self, qapp, theme_manager):
+        """Test number input creation."""
+        num = NumberInput(theme_manager=theme_manager)
+        assert num.value == 0
+
+    def test_number_input_initial_value(self, qapp, theme_manager):
+        """Test number input with initial value."""
+        num = NumberInput(value=42, theme_manager=theme_manager)
+        assert num.value == 42
+
+    def test_number_input_increment(self, qapp, theme_manager):
+        """Test number input increment."""
+        num = NumberInput(value=10, step=5, theme_manager=theme_manager)
+        num._inc_button.click()
+        assert num.value == 15
+
+    def test_number_input_decrement(self, qapp, theme_manager):
+        """Test number input decrement."""
+        num = NumberInput(value=10, step=5, theme_manager=theme_manager)
+        num._dec_button.click()
+        assert num.value == 5
+
+    def test_number_input_clamp_max(self, qapp, theme_manager):
+        """Test number input clamping to max."""
+        num = NumberInput(value=99, max_val=100, step=5, theme_manager=theme_manager)
+        num._inc_button.click()
+        assert num.value == 100
+
+    def test_number_input_clamp_min(self, qapp, theme_manager):
+        """Test number input clamping to min."""
+        num = NumberInput(value=2, min_val=0, step=5, theme_manager=theme_manager)
+        num._dec_button.click()
+        assert num.value == 0
+
+    def test_number_input_decimals(self, qapp, theme_manager):
+        """Test number input with decimals."""
+        num = NumberInput(value=0.5, step=0.1, decimals=1, theme_manager=theme_manager)
+        assert num._line_edit.text() == "0.5"
+        num._inc_button.click()
+        assert num._line_edit.text() == "0.6"
+
+    def test_number_input_value_changed(self, qapp, theme_manager):
+        """Test number input value change signal."""
+        num = NumberInput(value=10, theme_manager=theme_manager)
+
+        received_values = []
+        num.value_changed.connect(lambda v: received_values.append(v))
+
+        num.value = 20
+        assert 20.0 in received_values
+
+    def test_number_input_prefix_suffix(self, qapp, theme_manager):
+        """Test number input with prefix and suffix."""
+        num = NumberInput(prefix="$", suffix="px", theme_manager=theme_manager)
+        assert num._prefix_label is not None
+        assert num._prefix_label.text() == "$"
+        assert num._suffix_label is not None
+        assert num._suffix_label.text() == "px"
+
+    def test_number_input_label(self, qapp, theme_manager):
+        """Test number input with label."""
+        num = NumberInput(label="Font Size", theme_manager=theme_manager)
+        assert num._label is not None
+        assert num._label.text() == "Font Size"
+
+    def test_number_input_theme_switch(self, qapp, theme_manager):
+        """Test number input theme switching."""
+        num = NumberInput(label="Test", prefix="$", theme_manager=theme_manager)
+        theme_manager.set_theme("dark")
+        theme_manager.set_theme("light")
