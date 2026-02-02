@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 )
 
 from app.components import ActivityBar, ActivityBarItem, Sidebar, BottomPanel
+from app.components.menu_bar import MenuBar, MenuActionTriggered
 from app.config import WindowState
 from app.core.container import Container
 from app.core.events import EventBus
@@ -39,12 +40,49 @@ class MainWindow(QMainWindow):
         )
 
         # Setup UI
+        self._setup_menu_bar()
         self._setup_ui()
         self._apply_theme()
         self._restore_state()
 
         # Connect to theme changes
         self.theme_manager.theme_changed.connect(self._on_theme_changed)
+
+        # Subscribe to menu actions
+        self._scoped = self.event_bus.scoped(self)
+        self._scoped.subscribe(MenuActionTriggered, self._on_menu_action)
+
+    def _setup_menu_bar(self) -> None:
+        """Setup the application menu bar."""
+        self.menu_bar = MenuBar(self.event_bus, self.theme_manager, self)
+        self.setMenuBar(self.menu_bar)
+
+    def _on_menu_action(self, event: MenuActionTriggered) -> None:
+        """Handle menu action events.
+
+        Args:
+            event: The menu action event
+        """
+        action_id = event.action_id
+
+        if action_id == "file.exit":
+            self.close()
+        elif action_id == "view.toggle_theme":
+            current = self.theme_manager.current
+            if current and current.name == "dark":
+                self.theme_manager.set_theme("light")
+            else:
+                self.theme_manager.set_theme("dark")
+        elif action_id == "view.sidebar":
+            self.sidebar.setVisible(not self.sidebar.isVisible())
+            self.menu_bar.set_action_checked(
+                "view.sidebar", self.sidebar.isVisible()
+            )
+        elif action_id == "view.bottom_panel":
+            self.bottom_panel.setVisible(not self.bottom_panel.isVisible())
+            self.menu_bar.set_action_checked(
+                "view.bottom_panel", self.bottom_panel.isVisible()
+            )
 
     def _setup_ui(self) -> None:
         """Setup the main UI layout."""
