@@ -186,7 +186,7 @@
 [X] Implement clearable mode
 [X] Add error state
 [ ] Add loading state
-[ ] Create TextArea component
+[X] Create TextArea component
 
 ### Select & Dropdown
 [X] Create Select component (app/components/select.py)
