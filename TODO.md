@@ -56,15 +56,15 @@
 [X] Add runtime theme switching
 [X] Add theme change signals
 
-### MVVM Base Classes (NOT YET IMPLEMENTED - planned)
-[ ] Create BaseViewModel (app/viewmodels/base.py)
-[ ] Implement observable property decorator
-[ ] Add computed property support
-[ ] Implement command pattern with can_execute
-[ ] Create CollectionViewModel
-[ ] Add property binding utilities
-[ ] Implement two-way binding helpers
-[ ] Add error handling signals
+### MVVM Base Classes
+[X] Create BaseViewModel (app/viewmodels/base.py)
+[X] Implement observable property decorator
+[X] Add computed property support
+[X] Implement command pattern with can_execute
+[X] Create CollectionViewModel
+[X] Add property binding utilities
+[X] Implement two-way binding helpers
+[X] Add error handling signals
 
 ### Logging & Observability (NOT YET IMPLEMENTED - planned)
 [ ] Implement AppLogger (app/core/logging.py)
