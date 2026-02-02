@@ -37,6 +37,17 @@ class ActivityBarItemClicked(Event):
     item_id: str
 
 
+@dataclass(frozen=True)
+class StatusBarItemClicked(Event):
+    """Event emitted when a StatusBar item is clicked.
+
+    Attributes:
+        item_id: The ID of the clicked item
+    """
+
+    item_id: str
+
+
 class EventBus:
     """Type-safe publish/subscribe event bus.
 

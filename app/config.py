@@ -39,3 +39,10 @@ class BottomPanelState(BaseModel):
     visible: bool = True
     min_height: int = 100
     max_height: int = 800
+
+
+class StatusBarState(BaseModel):
+    """Status bar state configuration."""
+
+    visible: bool = True
+    background_color: str = ""

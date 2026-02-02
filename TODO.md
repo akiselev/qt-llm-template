@@ -99,7 +99,7 @@
 [X] Integrate ActivityBar
 [X] Integrate Sidebar
 [X] Integrate BottomPanel
-[ ] Integrate StatusBar
+[X] Integrate StatusBar
 [X] Add window state persistence
 [ ] Implement keyboard shortcuts
 [X] Add theme application
@@ -135,14 +135,14 @@
 [X] Create default tabs (Terminal, Output, Problems)
 
 ### Status Bar
-[ ] Create StatusBar component (app/components/status_bar.py)
-[ ] Implement StatusBarItem model
-[ ] Add left/right sections
-[ ] Implement clickable items
-[ ] Add temporary messages
-[ ] Add background color changes
-[ ] Create default items (branch, line/col, encoding)
-[ ] Add priority ordering
+[X] Create StatusBar component (app/components/status_bar.py)
+[X] Implement StatusBarItem model
+[X] Add left/right sections
+[X] Implement clickable items
+[X] Add temporary messages
+[X] Add background color changes
+[X] Create default items (branch, line/col, encoding)
+[X] Add priority ordering
 
 ### Command Palette
 [ ] Create CommandPalette (app/components/command_palette.py)
