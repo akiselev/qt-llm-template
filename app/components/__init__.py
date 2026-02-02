@@ -15,6 +15,7 @@ from app.components.checkbox import Checkbox
 from app.components.switch import Switch
 from app.components.card import Card
 from app.components.divider import Divider
+from app.components.tree import Tree, TreeItem
 
 __all__ = [
     "Icon",
@@ -34,4 +35,6 @@ __all__ = [
     "Switch",
     "Card",
     "Divider",
+    "Tree",
+    "TreeItem",
 ]
