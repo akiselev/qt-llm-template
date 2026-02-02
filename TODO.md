@@ -95,7 +95,7 @@
 ### Main Window & Layout
 [X] Implement MainWindow (app/main_window.py)
 [X] Create main layout structure
-[ ] Add menu bar
+[X] Add menu bar
 [X] Integrate ActivityBar
 [X] Integrate Sidebar
 [X] Integrate BottomPanel
