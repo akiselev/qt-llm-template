@@ -15,6 +15,9 @@ from app.components.checkbox import Checkbox
 from app.components.switch import Switch
 from app.components.card import Card
 from app.components.divider import Divider
+from app.components.radio_group import RadioGroup
+from app.components.slider import Slider
+from app.components.number_input import NumberInput
 
 __all__ = [
     "Icon",
@@ -34,4 +37,7 @@ __all__ = [
     "Switch",
     "Card",
     "Divider",
+    "RadioGroup",
+    "Slider",
+    "NumberInput",
 ]

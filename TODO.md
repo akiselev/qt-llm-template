@@ -164,7 +164,7 @@
 
 ---
 
-## Phase 3: Input Components - [MOSTLY COMPLETE]
+## Phase 3: Input Components - [COMPLETE]
 
 **Prerequisites:** Phase 2 (Core UI Components, Icon System)
 
@@ -202,20 +202,20 @@
 [X] Create Checkbox component (app/components/checkbox.py)
 [X] Add label and description
 [X] Implement indeterminate state
-[ ] Create RadioGroup component
-[ ] Add orientation support
-[ ] Implement value binding
+[X] Create RadioGroup component (app/components/radio_group.py)
+[X] Add orientation support
+[X] Implement value binding
 [X] Apply theme styling
 
 ### Switch & Slider
 [X] Create Switch component (app/components/switch.py)
-[ ] Add label positioning
+[X] Add label positioning
 [X] Implement toggled signal
-[ ] Create Slider component
-[ ] Add value labels
-[ ] Implement NumberInput/Spinbox
-[ ] Add step and range support
-[ ] Add prefix/suffix support
+[X] Create Slider component (app/components/slider.py)
+[X] Add value labels
+[X] Implement NumberInput/Spinbox (app/components/number_input.py)
+[X] Add step and range support
+[X] Add prefix/suffix support
 
 ---
 
