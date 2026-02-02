@@ -145,14 +145,14 @@
 [ ] Add priority ordering
 
 ### Command Palette
-[ ] Create CommandPalette (app/components/command_palette.py)
-[ ] Implement Command model
-[ ] Add fuzzy search
-[ ] Implement category grouping
-[ ] Add keyboard navigation
-[ ] Implement recently used tracking
-[ ] Add command execution
-[ ] Support prefix modes (>, @, :, #)
+[X] Create CommandPalette (app/components/command_palette.py)
+[X] Implement Command model
+[X] Add fuzzy search
+[X] Implement category grouping
+[X] Add keyboard navigation
+[X] Implement recently used tracking
+[X] Add command execution
+[X] Support prefix modes (>, @, :, #)
 
 ### Icon System
 [X] Create Icon widget (app/components/icon.py)
