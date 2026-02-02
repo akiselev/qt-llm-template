@@ -224,12 +224,12 @@
 **Prerequisites:** Phase 3 (Input Components)
 
 ### Tree View
-[ ] Create Tree component (app/components/tree.py)
-[ ] Implement TreeItem model
-[ ] Add virtual scrolling
-[ ] Implement expand/collapse
-[ ] Add multi-select support
-[ ] Implement context menu
+[x] Create Tree component (app/components/tree.py)
+[x] Implement TreeItem model
+[x] Add virtual scrolling
+[x] Implement expand/collapse
+[x] Add multi-select support
+[x] Implement context menu
 [ ] Add drag-and-drop
 [ ] Implement search/filter
 
